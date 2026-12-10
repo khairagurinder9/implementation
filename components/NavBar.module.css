@@ -1,0 +1,23 @@
+.nav_list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+}
+
+.nav_list a {
+  color: #dbe4f0;
+  text-decoration: none;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+}
+
+.nav_list a:hover { background: rgba(255, 255, 255, 0.15); }
+
+.nav_list a.active {
+  background: white;
+  color: #1f3a5f;
+  font-weight: bold;
+}

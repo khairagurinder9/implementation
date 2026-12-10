@@ -1,0 +1,118 @@
+/* ---------- Base ---------- */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f4f6f9;
+  color: #222;
+  line-height: 1.5;
+}
+
+a { color: #1f5fa8; }
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+main.container { padding-top: 1.5rem; padding-bottom: 3rem; }
+
+/* ---------- Header and footer ---------- */
+.site-header {
+  background: #1f3a5f;
+  color: white;
+  padding: 1rem 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.site-title { margin: 0 0 0.75rem 0; font-size: 1.6rem; }
+
+.site-footer {
+  text-align: center;
+  color: #777;
+  font-size: 0.9rem;
+  padding: 1rem 0 2rem 0;
+}
+
+/* ---------- Cards ---------- */
+.card {
+  background: white;
+  border-radius: 10px;
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+/* ---------- Tables ---------- */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  background: white;
+}
+
+th, td {
+  border-bottom: 1px solid #e3e7ed;
+  padding: 0.6rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+th { background: #eef2f7; }
+
+/* ---------- Forms ---------- */
+label { display: block; font-weight: bold; margin-bottom: 0.25rem; }
+
+input, select, textarea {
+  width: 100%;
+  max-width: 450px;
+  padding: 0.5rem;
+  border: 1px solid #c5ccd6;
+  border-radius: 6px;
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+/* ---------- Buttons ---------- */
+button, input[type="submit"] {
+  width: auto;
+  background: #1f5fa8;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+button:hover, input[type="submit"]:hover { background: #174a83; }
+
+.btn-danger { background: #b00020; }
+.btn-danger:hover { background: #8a0019; }
+
+/* ---------- Messages ---------- */
+.error { color: #b00020; }
+.warning { color: #a15c00; }
+.success { color: #1b7f3b; }
+
+/* ---------- Status badges ---------- */
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+.badge-pending   { background: #fff4d6; color: #8a6100; }
+.badge-approved  { background: #dff3e6; color: #1b7f3b; }
+.badge-denied    { background: #fbe0e3; color: #b00020; }
+.badge-picked_up { background: #dcebfb; color: #1f5fa8; }
+.badge-returned  { background: #e9e9ee; color: #555; }
