@@ -125,3 +125,13 @@ export async function markReturned(id: number)
 
   refreshPages(request.trackingCode);
 }
+
+// Coordinator turns the API endpoints on or off
+export async function setApiEnabled(enabled: boolean)
+{
+  const db = await openDB();
+
+  await db.run("UPDATE Settings SET apiEnabled = ? WHERE id = 1", [enabled ? 1 : 0]);
+
+  revalidatePath('/coordinator/settings');
+}

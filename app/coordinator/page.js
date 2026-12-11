@@ -1,3 +1,4 @@
+import Link from "next/link";
 import StatusBadge from "@/components/StatusBadge";
 import { openDB } from "@/lib/db";
 import { approveRequest, denyRequest } from "../actions";
@@ -39,6 +40,7 @@ export default async function CoordinatorPage()
   return (
     <div>
       <h2>Coordinator</h2>
+      <p><Link href="/coordinator/settings">API Settings</Link></p>
 
       <h3>Pending Requests ({pending.length})</h3>
 
