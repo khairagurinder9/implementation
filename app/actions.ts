@@ -12,6 +12,15 @@ function makeTrackingCode(): string
   return "EQ-" + Math.floor(100000 + Math.random() * 900000);
 }
 
+// Refreshes every page that shows a request, so changes appear right away
+function refreshPages(trackingCode: string)
+{
+  revalidatePath('/coordinator');
+  revalidatePath('/depot');
+  revalidatePath('/equipment');
+  revalidatePath(`/status/${trackingCode}`);
+}
+
 // Requester submits a new loan request
 export async function submitRequest(newRequest: NewLoanRequest)
 {
@@ -53,4 +62,66 @@ export async function lookupRequest(formData: FormData)
   const code = String(formData.get('code') || '').trim().toUpperCase();
 
   redirect(`/status/${code}`);
+}
+
+// Coordinator approves a pending request
+export async function approveRequest(id: number)
+{
+  const db = await openDB();
+  const request = await db.get("SELECT trackingCode, status FROM LoanRequests WHERE id = ?", [id]);
+
+  // Only pending requests can be approved
+  if (!request || request.status != "pending") return;
+
+  await db.run("UPDATE LoanRequests SET status = ?, decidedAt = ? WHERE id = ?",
+               ["approved", todayString(), id]);
+
+  refreshPages(request.trackingCode);
+}
+
+// Coordinator denies a pending request, with a reason
+export async function denyRequest(id: number, formData: FormData)
+{
+  const reason = String(formData.get('reason') || '').trim();
+
+  const db = await openDB();
+  const request = await db.get("SELECT trackingCode, status FROM LoanRequests WHERE id = ?", [id]);
+
+  // Only pending requests can be denied
+  if (!request || request.status != "pending") return;
+
+  await db.run("UPDATE LoanRequests SET status = ?, decisionNote = ?, decidedAt = ? WHERE id = ?",
+               ["denied", reason, todayString(), id]);
+
+  refreshPages(request.trackingCode);
+}
+
+// Depot Staff hand the item to the requester
+export async function markPickedUp(id: number)
+{
+  const db = await openDB();
+  const request = await db.get("SELECT trackingCode, status FROM LoanRequests WHERE id = ?", [id]);
+
+  // Only approved requests can be picked up
+  if (!request || request.status != "approved") return;
+
+  await db.run("UPDATE LoanRequests SET status = ?, pickedUpAt = ? WHERE id = ?",
+               ["picked_up", todayString(), id]);
+
+  refreshPages(request.trackingCode);
+}
+
+// Depot Staff receive the item back
+export async function markReturned(id: number)
+{
+  const db = await openDB();
+  const request = await db.get("SELECT trackingCode, status FROM LoanRequests WHERE id = ?", [id]);
+
+  // Only picked up requests can be returned
+  if (!request || request.status != "picked_up") return;
+
+  await db.run("UPDATE LoanRequests SET status = ?, returnedAt = ? WHERE id = ?",
+               ["returned", todayString(), id]);
+
+  refreshPages(request.trackingCode);
 }
