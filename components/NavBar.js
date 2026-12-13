@@ -2,11 +2,14 @@
 
 import styles from "./NavBar.module.css";
 import { usePathname } from 'next/navigation';
+import { useSession, signOut } from "next-auth/react";
 import Link from 'next/link';
 
 export default function NavBar()
 {
   const pathname = usePathname();
+  const { data: session } = useSession();
+  const role = session?.user?.role;
 
   return (
     <nav>
@@ -31,16 +34,32 @@ export default function NavBar()
             Check Status
           </Link>
         </li>
-        <li>
-          <Link className={pathname.startsWith('/coordinator') ? styles.active : ''} href="/coordinator">
-            Coordinator
-          </Link>
-        </li>
-        <li>
-          <Link className={pathname === '/depot' ? styles.active : ''} href="/depot">
-            Depot
-          </Link>
-        </li>
+
+        {role == "coordinator" &&
+          <li>
+            <Link className={pathname.startsWith('/coordinator') ? styles.active : ''} href="/coordinator">
+              Coordinator
+            </Link>
+          </li>}
+
+        {role == "depot" &&
+          <li>
+            <Link className={pathname === '/depot' ? styles.active : ''} href="/depot">
+              Depot
+            </Link>
+          </li>}
+
+        {session
+          ? <li>
+              <button className={styles.logout} onClick={() => signOut({ callbackUrl: "/" })}>
+                Logout ({session.user.name})
+              </button>
+            </li>
+          : <li>
+              <Link className={pathname === '/login' ? styles.active : ''} href="/login">
+                Staff Login
+              </Link>
+            </li>}
       </ul>
     </nav>
   );

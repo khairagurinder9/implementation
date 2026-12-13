@@ -3,6 +3,7 @@
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { openDB } from '@/lib/db';
+import { getUserRole } from '@/lib/auth';
 import { NewLoanRequest } from '@/lib/types';
 import { todayString } from '@/lib/dates';
 
@@ -21,7 +22,7 @@ function refreshPages(trackingCode: string)
   revalidatePath(`/status/${trackingCode}`);
 }
 
-// Requester submits a new loan request
+// Requester submits a new loan request (no login needed)
 export async function submitRequest(newRequest: NewLoanRequest)
 {
   // Server side safety check, in case the browser validation is skipped
@@ -67,6 +68,9 @@ export async function lookupRequest(formData: FormData)
 // Coordinator approves a pending request
 export async function approveRequest(id: number)
 {
+  // Only the Coordinator can do this
+  if (await getUserRole() != "coordinator") return;
+
   const db = await openDB();
   const request = await db.get("SELECT trackingCode, status FROM LoanRequests WHERE id = ?", [id]);
 
@@ -82,6 +86,9 @@ export async function approveRequest(id: number)
 // Coordinator denies a pending request, with a reason
 export async function denyRequest(id: number, formData: FormData)
 {
+  // Only the Coordinator can do this
+  if (await getUserRole() != "coordinator") return;
+
   const reason = String(formData.get('reason') || '').trim();
 
   const db = await openDB();
@@ -99,6 +106,9 @@ export async function denyRequest(id: number, formData: FormData)
 // Depot Staff hand the item to the requester
 export async function markPickedUp(id: number)
 {
+  // Only Depot Staff can do this
+  if (await getUserRole() != "depot") return;
+
   const db = await openDB();
   const request = await db.get("SELECT trackingCode, status FROM LoanRequests WHERE id = ?", [id]);
 
@@ -114,6 +124,9 @@ export async function markPickedUp(id: number)
 // Depot Staff receive the item back
 export async function markReturned(id: number)
 {
+  // Only Depot Staff can do this
+  if (await getUserRole() != "depot") return;
+
   const db = await openDB();
   const request = await db.get("SELECT trackingCode, status FROM LoanRequests WHERE id = ?", [id]);
 
@@ -129,6 +142,9 @@ export async function markReturned(id: number)
 // Coordinator turns the API endpoints on or off
 export async function setApiEnabled(enabled: boolean)
 {
+  // Only the Coordinator can do this
+  if (await getUserRole() != "coordinator") return;
+
   const db = await openDB();
 
   await db.run("UPDATE Settings SET apiEnabled = ? WHERE id = 1", [enabled ? 1 : 0]);

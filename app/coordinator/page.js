@@ -1,10 +1,16 @@
 import Link from "next/link";
 import StatusBadge from "@/components/StatusBadge";
+import AccessDenied from "@/components/AccessDenied";
 import { openDB } from "@/lib/db";
+import { getUserRole } from "@/lib/auth";
 import { approveRequest, denyRequest } from "../actions";
 
 export default async function CoordinatorPage()
 {
+  // Guard: only the Coordinator can see this page
+  const role = await getUserRole();
+  if (role != "coordinator") return <AccessDenied roleNeeded="the Coordinator" />;
+
   const db = await openDB();
 
   // Requests waiting for a decision

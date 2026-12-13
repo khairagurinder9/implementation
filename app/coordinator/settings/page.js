@@ -1,9 +1,15 @@
 import Link from "next/link";
+import AccessDenied from "@/components/AccessDenied";
 import { getSettings } from "@/lib/settings";
+import { getUserRole } from "@/lib/auth";
 import { setApiEnabled } from "../../actions";
 
 export default async function SettingsPage()
 {
+  // Guard: only the Coordinator can see this page
+  const role = await getUserRole();
+  if (role != "coordinator") return <AccessDenied roleNeeded="the Coordinator" />;
+
   const settings = await getSettings();
 
   return (

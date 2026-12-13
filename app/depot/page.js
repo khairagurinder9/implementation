@@ -1,8 +1,14 @@
+import AccessDenied from "@/components/AccessDenied";
 import { openDB } from "@/lib/db";
+import { getUserRole } from "@/lib/auth";
 import { markPickedUp, markReturned } from "../actions";
 
 export default async function DepotPage()
 {
+  // Guard: only Depot Staff can see this page
+  const role = await getUserRole();
+  if (role != "depot") return <AccessDenied roleNeeded="Depot Staff" />;
+
   const db = await openDB();
 
   // Approved requests waiting to be picked up

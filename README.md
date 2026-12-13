@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Campus AV & Equipment Loans
 
-## Getting Started
+A Next.js app for requesting, approving, checking out and returning campus equipment.
 
-First, run the development server:
+## Setup
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+1. Run `npm install`
+
+2. Run `node setup.js` to create the SQLite database (`loans.db`) with test
+   accounts, starting equipment and a few sample requests
+
+3. Make sure the `.env` file exists in the project root with:
+
+```
+NEXTAUTH_SECRET=any-long-random-string
+NEXTAUTH_URL=http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+4. Run `npm run dev` and go to http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+   (Or run `npm run build` then `npm run start` to see static generation and revalidation.)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Test accounts
 
-## Learn More
+| Role        | Email                   | Password    |
+| ----------- | ----------------------- | ----------- |
+| Coordinator | coordinator@example.com | password123 |
+| Depot Staff | depot@example.com       | password123 |
 
-To learn more about Next.js, take a look at the following resources:
+Requesters don't need an account.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Pages
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `/equipment`: public equipment list (static generation, revalidates every 60 seconds)
+- `/request`: public request form
+- `/status` and `/status/[code]`: public status lookup by tracking code (sample codes: EQ-1001 to EQ-1004)
+- `/login`: staff login
+- `/coordinator`: approve or deny requests (Coordinator only)
+- `/coordinator/settings`: turn the API on or off (Coordinator only)
+- `/depot`: mark items picked up and returned (Depot Staff only)
 
-## Deploy on Vercel
+## API (read only)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `GET /api/equipment`: all equipment
+- `GET /api/equipment/search?name=projector`: equipment whose name contains the search text
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+When the Coordinator disables the API, both endpoints return a 503 error.
