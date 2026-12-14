@@ -1,3 +1,6 @@
+// I, Gurinder Khaira, student number 000937465, certify that this material is my original work.
+// No other person's work has been used without due acknowledgement and I have not made my work available to anyone else.
+
 // The possible states of a loan request (union type)
 export type RequestStatus = "pending" | "approved" | "denied" | "picked_up" | "returned";
 

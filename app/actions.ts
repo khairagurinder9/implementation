@@ -1,5 +1,8 @@
 'use server'
 
+// I, Gurinder Khaira, student number 000937465, certify that this material is my original work.
+// No other person's work has been used without due acknowledgement and I have not made my work available to anyone else.
+
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { openDB } from '@/lib/db';

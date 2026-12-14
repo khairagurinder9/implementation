@@ -1,7 +1,8 @@
-// Creates the database tables and adds starting data
-//
-// Run with: node setup.js
+// I, Gurinder Khaira, student number 000937465, certify that this material is my original work.
+// No other person's work has been used without due acknowledgement and I have not made my work available to anyone else.
 
+
+// Creates the database tables and adds starting data
 const sqlite3 = require('sqlite3').verbose();
 const sqlite = require('sqlite');
 const bcrypt = require('bcrypt');

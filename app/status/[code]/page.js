@@ -1,5 +1,6 @@
 import Link from "next/link";
 import StatusBadge from "@/components/StatusBadge";
+import RequestDetails from "@/components/RequestDetails";
 import { openDB } from "@/lib/db";
 
 export default async function RequestStatusPage({ params })
@@ -44,16 +45,7 @@ export default async function RequestStatusPage({ params })
       {request.status == "denied" && request.decisionNote &&
         <p><strong>Reason:</strong> {request.decisionNote}</p>}
 
-      <table>
-        <tbody>
-          <tr><th>Equipment</th><td>{request.equipmentName}</td></tr>
-          <tr><th>Requested by</th><td>{request.requesterName} ({request.department})</td></tr>
-          <tr><th>Needed from</th><td>{request.startDate}</td></tr>
-          <tr><th>Needed until</th><td>{request.endDate}</td></tr>
-          <tr><th>Purpose</th><td>{request.purpose}</td></tr>
-          <tr><th>Date requested</th><td>{request.dateRequested}</td></tr>
-        </tbody>
-      </table>
+      <RequestDetails request={request} />
     </div>
   );
 }
